@@ -1,75 +1,39 @@
-# Nuxt Minimal Starter
+WorkFlow
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Веб-интерфейс для обработки обращений в службу поддержки, собранный на Nuxt 4, Vue 3 и TypeScript. Все данные хранятся локально в состоянии приложения без подключения внешнего бэкенда.
 
-## Setup
+Быстрый старт
 
-Make sure to install dependencies:
-
-```bash
-# npm
+Понадобится установленный Node.js (LTS).
+bash
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
 npm run dev
+Используйте код с осторожностью.
+Приложение откроется на http://localhost:3000. Для проверки продакшен-сборки выполните npm run build и npm run preview.
 
-# pnpm
-pnpm dev
+Карта маршрутов
 
-# yarn
-yarn dev
 
-# bun
-bun run dev
-```
+Адрес	Назначение
+/
+	Лендинг сервиса с шагами работы и преимуществами
+/login
+	Форма входа с проверкой формата email
+/dashboard
+	Сводка по статусам и три последние заявки
+/requests
+	Реестр из 24 заявок: поиск, фильтры, сортировка, пагинация и создание новой заявки
+/requests/1042
+	Детальная карточка обращения с комментариями, историей и сменой параметров
+/profile
+	Данные оператора и переключение плотности списка (Комфортная / Компактная)
+/elements
+	Набор состояний кнопок, полей ввода, ссылок и аватаров
 
-## Production
+Любой несуществующий путь ведёт на страницу 404 с возвратом к списку заявок.
 
-Build the application for production:
+Проверка сценариев и адаптивности
 
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+• Состояния реестра: откройте /requests?state=loading (скелетон загрузки), /requests?state=empty (пустой список) или /requests?state=error (экран ошибки с кнопкой повтора).
+• Клавиатура: модальное окно создания заявки получает фокус в поле темы и закрывается по Esc; интерактивные элементы поддерживают :focus-visible.
+• Брейкпоинты: интерфейс адаптирован под 1280px (полная таблица), 768px (упрощённая таблица) и 360px (карточки заявок и бургер-меню).
